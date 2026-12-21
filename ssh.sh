@@ -1,19 +1,42 @@
 #!/bin/sh
+# Creates an SSH key for GitHub. Keeps an existing key and SSH config.
 
-echo "Generating a new SSH key for GitHub..."
+KEY="$HOME/.ssh/id_ed25519"
+CONFIG="$HOME/.ssh/config"
+
+mkdir -p -m 700 "$HOME/.ssh"
 
 # Generating a new SSH key
 # https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent#generating-a-new-ssh-key
-ssh-keygen -t ed25519 -C $1 -f ~/.ssh/id_ed25519
+if [ -f "$KEY" ]; then
+  echo "Using the existing SSH key at $KEY"
+else
+  if [ -z "$1" ]; then
+    echo "ERROR: pass your email address, for example: sh ssh.sh you@example.com" >&2
+    exit 1
+  fi
+  echo "Generating a new SSH key for GitHub..."
+  ssh-keygen -t ed25519 -C "$1" -f "$KEY" || exit 1
+fi
 
 # Adding your SSH key to the ssh-agent
 # https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent#adding-your-ssh-key-to-the-ssh-agent
 eval "$(ssh-agent -s)"
 
-touch ~/.ssh/config
-echo "Host *\n AddKeysToAgent yes\n UseKeychain yes\n IdentityFile ~/.ssh/id_ed25519" | tee ~/.ssh/config
+# Add our settings to the end of the SSH config, unless it already uses this key
+if grep -Eqs '^[[:space:]]*IdentityFile[[:space:]].*id_ed25519"?[[:space:]]*$' "$CONFIG"; then
+  echo "$CONFIG already uses this key, leaving it as it is"
+else
+  [ -s "$CONFIG" ] && echo >>"$CONFIG"
+  cat >>"$CONFIG" <<'CONFIG_END'
+Host *
+  AddKeysToAgent yes
+  UseKeychain yes
+  IdentityFile ~/.ssh/id_ed25519
+CONFIG_END
+fi
 
-ssh-add -K ~/.ssh/id_ed25519
+ssh-add --apple-use-keychain "$KEY"
 
 # Adding your SSH key to your GitHub account
 # https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account

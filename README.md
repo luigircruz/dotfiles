@@ -14,7 +14,7 @@ Config files and a setup script for my Macs. The configs are linked into the hom
    xcode-select --install
    ```
 
-3. Create an SSH key. This replaces `~/.ssh/config`, so skip it if you already have a key set up:
+3. Create an SSH key. If you already have one, or an SSH config, it keeps them:
 
    ```bash
    curl https://raw.githubusercontent.com/luigircruz/dotfiles/HEAD/ssh.sh | sh -s "<your-email-address>"
