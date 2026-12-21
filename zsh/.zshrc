@@ -103,9 +103,6 @@ export EDITOR='nvim'
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-# Source tmux
-tmux source ~/dotfiles/tmux/.config/tmux/.tmux.conf
-
 # Configure ls to use eza
 alias ls="eza --long --color=always --icons=always --no-user"
 
@@ -128,7 +125,7 @@ export FZF_TMUX_OPTS=" -p90%,70% "
 
 # Setup fzf previews
 export FZF_CTRL_T_OPTS="--preview 'bat --color=always -n --line-range :500 {}'"
-export FZF_ALT_C_OPTS="--preview eza --tree --color=always {} | head -200'"
+export FZF_ALT_C_OPTS="--preview 'eza --tree --color=always {} | head -200'"
 
 # Path to your dotfiles.
 export DOTFILES=$HOME/dotfiles
@@ -139,11 +136,15 @@ source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 
 # bun completions
-[ -s "/Users/luigicruz/.bun/_bun" ] && source "/Users/luigicruz/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+  \. "$NVM_DIR/nvm.sh" # This loads nvm
+elif [ -s /opt/homebrew/opt/nvm/nvm.sh ]; then
+  \. /opt/homebrew/opt/nvm/nvm.sh # This loads nvm installed with Homebrew
+fi
 
 # opencode
-export PATH=/Users/luigicruz/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"

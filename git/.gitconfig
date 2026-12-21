@@ -3,7 +3,6 @@
   email = luigicruz.dev@gmail.com
 
 [commit]
-  template = ~/.config/git/template
   verbose = true # add more context to commit messages
 
 [blame]
