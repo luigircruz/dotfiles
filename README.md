@@ -74,19 +74,20 @@ If something fails, fix it and run the installer again. It skips what's already 
 | `yazi` | yazi file manager |
 | `zsh` | zsh and aliases |
 
-## tmux shortcuts
+## Using tmux
 
 The prefix is `` ` `` (backtick). Press it, let go, then press the key.
 
 | Key | Action |
 | --- | --- |
-| `y` | Open lazygit |
-| `d` | Open the menu for editing dotfiles |
-| `j` | Switch session |
-| `n` | New session |
 | `\|` or `-` | Split the pane |
-| `r` | Reload the config |
-| `Shift+I` | Install new plugins |
+| Arrow keys | Move between panes |
+| `Ctrl+t` | New window |
+| `n` | New session |
+| `j` | Switch session |
+| `y` | Open lazygit |
+
+To leave tmux and keep everything running, run `tmux detach`. See the [tmux guide](docs/tmux.md) for the rest, including windows, copying text and restoring sessions.
 
 ## Making changes
 
