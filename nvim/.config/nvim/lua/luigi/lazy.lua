@@ -26,4 +26,10 @@ require('lazy').setup({
   change_detection = {
     notify = false,
   },
+  performance = {
+    rtp = {
+      -- Highlighting for the Ghostty config, which comes with the app
+      paths = { '/Applications/Ghostty.app/Contents/Resources/nvim/site' },
+    },
+  },
 })
