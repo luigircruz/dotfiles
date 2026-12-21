@@ -45,7 +45,7 @@ local function config()
       }
     end,
   }
-  vim.keymap.set('n', '<leader>tp', ':Tabby pick_window<CR>', { desc = '[T]ab [P]ick' })
+  vim.keymap.set('n', '<leader>tw', ':Tabby pick_window<CR>', { desc = '[T]ab pick [W]indow' })
   vim.keymap.set('n', '<leader>tr', ':Tabby rename_tab ', { desc = '[T]ab [R]ename' })
 end
 

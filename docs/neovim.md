@@ -37,6 +37,7 @@ In the list, use `Ctrl+j` and `Ctrl+k` to move and `Enter` to open. Press `Esc` 
 | --- | --- |
 | `Tab` or `Shift+Tab` | Go to the next or previous open file |
 | `Space` `Space` | List open files |
+| `Space` `n` `f` | Start a new file |
 | `Space` `x` | Close the file. **Unsaved changes are lost** |
 
 ## File explorer
@@ -72,7 +73,7 @@ Inside the explorer:
 | `Space` `x` `s` | Close the split |
 | `Space` `t` `o` | Open a tab |
 | `Space` `t` `n` | Go to the next tab |
-| `g` `T` | Go to the previous tab |
+| `Space` `t` `p` | Go to the previous tab |
 | `Space` `t` `x` | Close the tab |
 
 ## Edit
@@ -82,6 +83,7 @@ Inside the explorer:
 | `Ctrl+/` | Comment or uncomment the line, or the selected lines |
 | `v` | Start selecting. Move to extend it, then `y` to copy or `d` to cut |
 | `Ctrl+Space` | Select the code around the cursor. Press again to select more |
+| `Shift+Up` or `Shift+Down` | Move the selected lines up or down |
 | `p` | Paste. Copying and pasting use the Mac clipboard |
 | `Space` `j` | Replace the word under the cursor. Type the new word, press `jk`, then `.` to replace the next one |
 | `Space` `l` `w` | Turn line wrapping on or off |
