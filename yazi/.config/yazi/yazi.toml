@@ -1,0 +1,5 @@
+[plugin]
+prepend_previewers = [
+  # Render markdown with glow, using the piper plugin
+  { url = "*.{md,markdown}", run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=$t "$1"' },
+]

@@ -1,9 +1,6 @@
 [mgr]
 cwd = { fg = "#56949f" }
 
-hovered = { fg = "#575279", bg = "#f2e9e1" }
-preview_hovered = { underline = true }
-
 find_keyword = { fg = "#ea9d34", italic = true }
 find_position = { fg = "#b4637a", bg = "reset", italic = true }
 
@@ -11,33 +8,41 @@ marker_selected = { fg = "#56949f", bg = "#56949f" }
 marker_copied = { fg = "#ea9d34", bg = "#ea9d34" }
 marker_cut = { fg = "#B4637A", bg = "#B4637A" }
 
-tab_active = { fg = "#575279", bg = "#faf4ed" }
-tab_inactive = { fg = "#575279", bg = "#fffaf3" }
-tab_width = 1
-
 border_symbol = "│"
 border_style = { fg = "#cecacd" }
 
 syntect_theme = "~/dotfiles/yazi/.config/yazi/rose-pine-dawn.tmTheme"
 
-[status]
-separator_open = ""
-separator_close = ""
-separator_style = { fg = "#fffaf3", bg = "#fffaf3" }
+[indicator]
+parent = { fg = "#575279", bg = "#f2e9e1" }
+current = { fg = "#575279", bg = "#f2e9e1" }
+preview = { underline = true }
 
-mode_normal = { fg = "#faf4ed", bg = "#d7827e", bold = true }
-mode_select = { fg = "#575279", bg = "#56949f", bold = true }
-mode_unset = { fg = "#575279", bg = "#b4637a", bold = true }
+[tabs]
+active = { fg = "#575279", bg = "#faf4ed" }
+inactive = { fg = "#575279", bg = "#fffaf3" }
+
+[mode]
+normal_main = { fg = "#faf4ed", bg = "#d7827e", bold = true }
+normal_alt = { fg = "#d7827e", bg = "#f2e9e1" }
+select_main = { fg = "#575279", bg = "#56949f", bold = true }
+select_alt = { fg = "#56949f", bg = "#f2e9e1" }
+unset_main = { fg = "#575279", bg = "#b4637a", bold = true }
+unset_alt = { fg = "#b4637a", bg = "#f2e9e1" }
+
+[status]
+sep_left = { open = "", close = "" }
+sep_right = { open = "", close = "" }
 
 progress_label = { fg = "#575279", bold = true }
 progress_normal = { fg = "#faf4ed", bg = "#fffaf3" }
 progress_error = { fg = "#B4637A", bg = "#fffaf3" }
 
-permissions_t = { fg = "#286983" }
-permissions_r = { fg = "#ea9d34" }
-permissions_w = { fg = "#B4637A" }
-permissions_x = { fg = "#56949f" }
-permissions_s = { fg = "#cecacd" }
+perm_type = { fg = "#286983" }
+perm_read = { fg = "#ea9d34" }
+perm_write = { fg = "#B4637A" }
+perm_exec = { fg = "#56949f" }
+perm_sep = { fg = "#cecacd" }
 
 [input]
 border = { fg = "#cecacd" }
@@ -45,7 +50,7 @@ title = {}
 value = {}
 selected = { reversed = true }
 
-[select]
+[pick]
 border = { fg = "#cecacd" }
 active = { fg = "#b4637a" }
 inactive = {}
@@ -64,11 +69,9 @@ separator = "  "
 separator_style = { fg = "#585b70" }
 
 [help]
-on = { fg = "#b4637a" }
-exec = { fg = "#56949f" }
-desc = { fg = "#9399b2" }
-hovered = { bg = "#585b70", bold = true }
-footer = { fg = "#fffaf3", bg = "#575279" }
+chord = { fg = "#b4637a" }
+action = { fg = "#575279" }
+hovered = { fg = "#575279", bg = "#f2e9e1", bold = true }
 
 [filetype]
 
@@ -90,7 +93,7 @@ rules = [
     { mime = "application/x-rar", fg = "#b4637a" },
 
     # Fallback
-    { name = "*", fg = "#575279" },
-    { name = "*/", fg = "#cecacd" },
+    { url = "*", fg = "#575279" },
+    { url = "*/", fg = "#cecacd" },
 ]
 
