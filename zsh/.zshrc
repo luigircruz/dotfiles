@@ -146,3 +146,4 @@ export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || pr
 
 # opencode
 export PATH=/Users/luigicruz/.opencode/bin:$PATH
+export PATH="$HOME/.local/bin:$PATH"

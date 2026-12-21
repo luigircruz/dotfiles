@@ -38,3 +38,15 @@ alias gsl="git stash list"
 alias brname="git branch -m"
 alias nukebranch="git for-each-ref --format '%(refname:short)' refs/heads | grep -v "main" | grep -v "master" | grep -v "staging" | xargs git branch -D"
 alias createrepo="gh repo create"
+
+# FFMPEG
+# Compress an image in place. The original is only replaced if ffmpeg succeeds
+function compimg {
+  local tmp="${1:r}.compimg-$$.${1:e}"
+  if ffmpeg -i "$1" -q:v 15 "$tmp"; then
+    command mv -f "$tmp" "$1"
+  else
+    command rm -f "$tmp"
+    return 1
+  fi
+}
