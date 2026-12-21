@@ -145,7 +145,10 @@ local modern = {
       if not (vim.api.nvim_buf_is_valid(buf) and vim.treesitter.language.add(lang)) then
         return
       end
-      vim.treesitter.start(buf, lang)
+      -- Starting treesitter turns off the built-in highlighting, so only do it when there are colours to show
+      if vim.treesitter.query.get(lang, 'highlights') then
+        vim.treesitter.start(buf, lang)
+      end
       if vim.treesitter.query.get(lang, 'indents') then
         vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
       end
