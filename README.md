@@ -89,9 +89,11 @@ The prefix is `` ` `` (backtick). Press it, let go, then press the key.
 
 To leave tmux and keep everything running, run `tmux detach`. See the [tmux guide](docs/tmux.md) for the rest, including windows, copying text and restoring sessions.
 
-## Using httpie
+## Other guides
 
-httpie sends requests to APIs from the terminal, such as `http :3000/users`. See the [httpie guide](docs/httpie.md) for sending data, signing in and saving headers.
+- [Neovim](docs/neovim.md): finding files, editing, code and git shortcuts
+- [yazi](docs/yazi.md): moving around, previews and managing files
+- [httpie](docs/httpie.md): sending requests to APIs, signing in and saving headers
 
 ## Making changes
 
