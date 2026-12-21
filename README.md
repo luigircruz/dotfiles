@@ -89,6 +89,10 @@ The prefix is `` ` `` (backtick). Press it, let go, then press the key.
 
 To leave tmux and keep everything running, run `tmux detach`. See the [tmux guide](docs/tmux.md) for the rest, including windows, copying text and restoring sessions.
 
+## Using httpie
+
+httpie sends requests to APIs from the terminal, such as `http :3000/users`. See the [httpie guide](docs/httpie.md) for sending data, signing in and saving headers.
+
 ## Making changes
 
 - **Add an app or tool:** add it to `homebrew/Brewfile`, then run `brew bundle --file ~/dotfiles/homebrew/Brewfile`.
