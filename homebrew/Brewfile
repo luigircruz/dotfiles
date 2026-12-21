@@ -21,6 +21,7 @@ brew "yarn"
 brew "pnpm"
 brew "oven-sh/bun/bun", trusted: true
 brew "awscli"
+brew "httpie"
 brew "cmake"
 brew "gcc"
 brew "ranger"
