@@ -11,6 +11,9 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+-- Treesitter parsers go here. Neovim ignores the folder for the whole session if it's missing at startup
+vim.fn.mkdir(vim.fn.stdpath 'data' .. '/site', 'p')
+
 require('lazy').setup({
   { import = 'luigi.plugins' },
 }, {

@@ -142,6 +142,9 @@ local modern = {
     ts.install(languages)
 
     local function enable(buf, lang)
+      if not (vim.api.nvim_buf_is_valid(buf) and vim.treesitter.language.add(lang)) then
+        return
+      end
       vim.treesitter.start(buf, lang)
       if vim.treesitter.query.get(lang, 'indents') then
         vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
@@ -160,14 +163,13 @@ local modern = {
         if not lang then
           return
         end
-        if vim.treesitter.language.add(lang) then
-          enable(event.buf, lang)
-        elseif available[lang] then
+        -- Only count parsers nvim-treesitter installed, because others may not match its queries
+        if available[lang] and not vim.list_contains(ts.get_installed 'parsers', lang) then
           ts.install(lang):await(vim.schedule_wrap(function()
-            if vim.api.nvim_buf_is_valid(event.buf) and vim.treesitter.language.add(lang) then
-              enable(event.buf, lang)
-            end
+            enable(event.buf, lang)
           end))
+        else
+          enable(event.buf, lang)
         end
       end,
     })

@@ -96,4 +96,4 @@ The prefix is `` ` `` (backtick). Press it, let go, then press the key.
 
 ### Neovim versions
 
-Neovim 0.12+ and 0.11 need different versions of `nvim-treesitter`, so each has its own lockfile. After upgrading from 0.11, run `:Lazy restore` in Neovim and restart it.
+Neovim 0.12+ and 0.11 need different versions of `nvim-treesitter`, so each has its own lockfile. After upgrading from 0.11, run `:Lazy restore` in Neovim and restart it. Wait for the parsers to finish installing, then restart it once more.
